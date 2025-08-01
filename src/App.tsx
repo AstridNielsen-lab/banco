@@ -4,6 +4,7 @@ import PlayerPanel from './components/PlayerPanel';
 import GameHeader from './components/GameHeader';
 import CardModal from './components/CardModal';
 import GameSetup from './components/GameSetup';
+import SplashScreen from './components/SplashScreen';
 import { GameProvider, useGame } from './contexts/GameContext';
 import './App.css';
 
@@ -36,6 +37,16 @@ function GameContent() {
 }
 
 function App() {
+  const [showSplash, setShowSplash] = useState(true);
+
+  const handleSplashFinish = () => {
+    setShowSplash(false);
+  };
+
+  if (showSplash) {
+    return <SplashScreen onFinish={handleSplashFinish} />;
+  }
+
   return (
     <GameProvider>
       <GameContent />
